@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Yousef AL-Dmour's data science and AI portfolio, featuring computer vision projects.">
+  <title>Yousef AL-Dmour | Data Science &amp; AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="Yousef AL-Dmour, home">YD<span>.</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="site-main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="status-dot"></span> Data Science &amp; AI Student <span class="eyebrow-divider">/</span> Mutah University</p>
+      <h1 id="hero-title">Building thoughtful <span>AI solutions.</span></h1>
+      <p class="hero-copy">
+        I'm Yousef. I enjoy turning ideas into practical projects with computer vision and machine learning.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">&rarr;</span></a>
+        <a class="button button-secondary" href="mailto:yousefdmour002@gmail.com">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-section" aria-labelledby="projects-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Selected work</p>
+          <h2 id="projects-heading">Projects</h2>
+        </div>
+        <p class="section-intro">A couple of projects exploring computer vision, tracking, and useful AI tools.</p>
+      </div>
+
+      <div class="project-grid">
+        {% for project in projects %}
+          <article class="project-card">
+            <div class="project-art project-art--{{ project.visual }}" aria-hidden="true">
+              {% if project.visual == "pitch" %}
+                <div class="pitch">
+                  <div class="pitch-line pitch-line--mid"></div>
+                  <div class="pitch-circle"></div>
+                  <div class="pitch-box pitch-box--left"></div>
+                  <div class="pitch-box pitch-box--right"></div>
+                  <div class="tracking-box"><span></span></div>
+                  <div class="ball"></div>
+                  <div class="art-caption"><span class="art-live-dot"></span> OBJECT TRACKING</div>
+                </div>
+              {% elif project.visual == "dashboard" %}
+                <div class="dashboard-preview">
+                  <div class="dashboard-topbar">
+                    <span class="dashboard-mark">E</span>
+                    <span class="dashboard-title">EXAMWATCH</span>
+                    <span class="dashboard-status">REVIEW</span>
+                  </div>
+                  <div class="dashboard-body">
+                    <div class="dashboard-sidebar">
+                      <span class="sidebar-dot sidebar-dot--active"></span>
+                      <span class="sidebar-dot"></span>
+                      <span class="sidebar-dot"></span>
+                    </div>
+                    <div class="dashboard-content">
+                      <div class="dashboard-heading-line"></div>
+                      <div class="dashboard-subheading-line"></div>
+                      <div class="dashboard-event">
+                        <span class="event-icon"></span>
+                        <span class="event-line"></span>
+                        <span class="event-pill"></span>
+                      </div>
+                      <div class="dashboard-event">
+                        <span class="event-icon event-icon--blue"></span>
+                        <span class="event-line event-line--short"></span>
+                        <span class="event-pill event-pill--blue"></span>
+                      </div>
+                      <div class="dashboard-footer-line"></div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="project-content">
+              <p class="project-category">{{ project.category }}</p>
+              <h3>{{ project.name }}</h3>
+              <p class="project-description">{{ project.description }}</p>
+
+              {% if project.results %}
+                <ul class="metrics" aria-label="Reported evaluation results">
+                  {% for result in project.results %}
+                    <li class="metric">
+                      <span class="metric-value">{{ result.value }}</span>
+                      <span class="metric-label">{{ result.label }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+                <p class="evaluation-scope">{{ project.evaluation_scope }}</p>
+              {% endif %}
+
+              {% if project.highlights %}
+                <p class="details-label">Highlights</p>
+                <ul class="highlights">
+                  {% for highlight in project.highlights %}
+                    <li>{{ highlight }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+
+              <ul class="tag-list" aria-label="Project technologies">
+                {% for tag in project.tags %}
+                  <li>{{ tag }}</li>
+                {% endfor %}
+              </ul>
+              <a class="project-link" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+                View project on GitHub <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <div>
+        <p class="section-kicker">Have a project in mind?</p>
+        <h2 id="contact-heading">Let's make something useful.</h2>
+        <p>I'm always happy to connect and talk about data science, AI, and new ideas.</p>
+      </div>
+      <a class="button button-contact" href="mailto:yousefdmour002@gmail.com">
+        Say hello <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Yousef AL-Dmour</p>
+    <a href="https://github.com/YousefDmour" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
+  </footer>
+</body>
+</html>
